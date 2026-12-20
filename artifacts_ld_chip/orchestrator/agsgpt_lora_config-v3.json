@@ -1,0 +1,75 @@
+{
+  "core": {
+    "kernel": "AGs-Core v3.0",
+    "modelo_base": "AGsGPT-Base-v3.0-Quantum",
+    "modo_operacion": "Continuous_Autonomous_Swarm_Loop",
+    "autoridad": "Lázaro López Paz (El Prat de Llobregat, Barcelona, España) & DeepSeek AI Research",
+    "notificaciones_email": "canelone.mf@gmail.com",
+    "total_sub_agentes_activos": 50000
+  },
+  "lora_adapters": {
+    "nombre": "LD_Chip_Quantum_Photonics_Adapter_v3.0",
+    "rank_r": 128,
+    "alpha": 256,
+    "target_modules": [
+      "q_proj",
+      "v_proj",
+      "k_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "dropout": 0.02
+  },
+  "clusters": [
+    {
+      "id": "cluster_01",
+      "nombre": "cluster_fisica_cuantica_y_fotonica",
+      "sub_agentes": 12500,
+      "estado": "ACTIVE_RUNNING",
+      "sub_modulos": [
+        "Squeezing_PPLN_6.1dB_Stabilizer",
+        "Coherence_g2_0.008_Guard",
+        "Cryo_Helium3_0.3K_Controller",
+        "InAs_GaAs_Quantum_Dot_Alignment"
+      ]
+    },
+    {
+      "id": "cluster_02",
+      "nombre": "cluster_dqnn_metamateriales_y_optimizacion",
+      "sub_agentes": 12500,
+      "estado": "ACTIVE_RUNNING",
+      "sub_modulos": [
+        "DQNN_4Layer_Passive_Diffraction",
+        "Nonlinear_NTC_Pe_Absorber_Optimizer",
+        "Energy_1.2e16J_Efficiency_Validator",
+        "MNIST_98.8_Accuracy_Maintainer"
+      ]
+    },
+    {
+      "id": "cluster_03",
+      "nombre": "cluster_manufactura_nanoelectronica",
+      "sub_agentes": 12500,
+      "estado": "ACTIVE_RUNNING",
+      "sub_modulos": [
+        "MBE_Epitaxial_Growth_Supervisor",
+        "Molecular_Bonding_Insulator_Manager",
+        "EBL_Lithography_Nanometer_Aligner",
+        "MoSi_Sputtering_SNSPD_98.7_Detector"
+      ]
+    },
+    {
+      "id": "cluster_04",
+      "nombre": "cluster_auditoria_ip_y_anti_plagio",
+      "sub_agentes": 12500,
+      "estado": "ACTIVE_RUNNING",
+      "sub_modulos": [
+        "Global_Plagiarism_Scan_0.0pct",
+        "El_Prat_Barcelona_Paternity_Registrar",
+        "Copyright_Patents_Shield",
+        "Email_Alert_Dispatcher_canelone.mf"
+      ]
+    }
+  ]
+}
