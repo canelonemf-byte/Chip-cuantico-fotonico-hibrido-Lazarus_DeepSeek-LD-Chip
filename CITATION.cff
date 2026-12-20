@@ -1,13 +1,20 @@
 cff-version: 1.2.0
-message: "Si utiliza este trabajo, cítalo según este archivo. Elaborado por Lázaro López Paz, El Prat de Llobregat, Barcelona, España, con asistencia de inteligencia artificial. Sin afiliaciones institucionales."
-title: "ld-chip"
-date-released: "2026-11-27"
+message: "Si utilizas este marco científico, modelos o scripts, por favor cítalo usando estos metadatos."
+title: "Chip Cuántico Fotónico Híbrido Lázaro–DeepSeek (LD-Chip) y Marco Cuántico-Multiescala"
+version: "3.0.0"
+date-released: "2026-12-20"
 type: software
-license: "MIT"
-repository-code: "https://github.com/canelonemf-byte/ld-chip"
 authors:
   - family-names: "López Paz"
     given-names: "Lázaro"
-    orcid: "https://orcid.org/0000-0001-8601-1963"
-abstract: >-
-  Trabajo de Lázaro López Paz, El Prat de Llobregat, Barcelona, España, con asistencia de inteligencia artificial. ORCID: https://orcid.org/0000-0001-8601-1963. Sin afiliaciones institucionales.
+  - name: "DeepSeek AI Research"
+license: "MIT"
+keywords:
+  - quantum-computing
+  - photonic-chip
+  - ld-chip
+  - metamaterials
+  - nanotechnology
+  - computational-chemistry
+  - systems-biology
+  - multiscale-modeling
