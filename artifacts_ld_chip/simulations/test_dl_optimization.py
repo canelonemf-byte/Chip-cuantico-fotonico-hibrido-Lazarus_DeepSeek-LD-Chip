@@ -61,11 +61,12 @@ def optimizar_separacion_capas():
     print(" CÁLCULO VERIFICADO Y APTO PARA LITOGRAFÍA EBL EN SILICIO.")
     print("==========================================================================")
     
-    # Copiar a /workspace/out para publicar en Studio
-    out_dir = Path("/workspace/out")
-    out_dir.mkdir(parents=True, exist_ok=True)
-    shutil.copy(Path(__file__), out_dir / "test_dl_optimization.py")
-    print("Artefacto 'test_dl_optimization.py' sincronizado con éxito en Studio.")
+    # Copiar a /workspace/out solo si se ejecuta en el entorno Studio
+    if Path("/workspace").exists():
+        out_dir = Path("/workspace/out")
+        out_dir.mkdir(parents=True, exist_ok=True)
+        shutil.copy(Path(__file__), out_dir / "test_dl_optimization.py")
+        print("Artefacto 'test_dl_optimization.py' sincronizado con éxito en Studio.")
 
 if __name__ == "__main__":
     optimizar_separacion_capas()
