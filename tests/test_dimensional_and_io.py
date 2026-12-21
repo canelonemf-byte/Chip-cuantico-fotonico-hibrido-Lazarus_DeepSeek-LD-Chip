@@ -23,6 +23,10 @@ from quantum_core.ansatz_hamiltonian import (
     expectation_hamiltonian,
     squeezing_variance_ratio,
 )
+from quantum_core.cryo_energy_and_scaling import (
+    evaluate_cryogenic_energy_balance,
+    evaluate_spatiotemporal_multiplexing,
+)
 from quantum_core.cryo_optical_budget import (
     compute_cascade_optical_budget,
     evaluate_cryo_thermal_barrier,
@@ -110,6 +114,22 @@ class TestDimensionalAndIO(unittest.TestCase):
 
         with self.assertRaises(ValueError):
             run_ebl_monte_carlo(n_trials=0)
+
+    def test_cryo_energy_balance_and_multiplexing(self) -> None:
+        low_rate = evaluate_cryogenic_energy_balance(
+            throughput_inf_per_s=1e6, cryostat_power_w=500.0, ops_per_inference=1e6
+        )
+        self.assertAlmostEqual(low_rate.direct_chip_gain_x, 83333.33, places=1)
+        self.assertGreater(low_rate.breakeven_inf_per_s, 0.0)
+
+        mux = evaluate_spatiotemporal_multiplexing(
+            n_wavelength_channels=16, n_time_slots=64, wafer_area_scale=4.0
+        )
+        self.assertEqual(mux.effective_parameters, 3136 * 4 * 16 * 64)
+        self.assertAlmostEqual(mux.effective_latency_us, 0.410 * 64, places=3)
+
+        with self.assertRaises(ValueError):
+            evaluate_cryogenic_energy_balance(throughput_inf_per_s=0.0)
 
 
 if __name__ == "__main__":
