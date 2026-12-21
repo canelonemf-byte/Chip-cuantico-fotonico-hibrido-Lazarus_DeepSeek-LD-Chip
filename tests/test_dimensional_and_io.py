@@ -14,6 +14,7 @@ SRC_DIR = ROOT / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
+from algorithms.ebl_monte_carlo import run_ebl_monte_carlo
 from algorithms.hybrid_optimizer import hybrid_cost_with_log_reg, optimize_variational_step
 from bots.repo_auditor import run_audit
 from chem_bio_meta.coupled_models import logarithmic_transduction, reaction_diffusion_step
@@ -21,6 +22,10 @@ from quantum_core.ansatz_hamiltonian import (
     complex_permittivity,
     expectation_hamiltonian,
     squeezing_variance_ratio,
+)
+from quantum_core.cryo_optical_budget import (
+    compute_cascade_optical_budget,
+    evaluate_cryo_thermal_barrier,
 )
 
 
@@ -69,6 +74,42 @@ class TestDimensionalAndIO(unittest.TestCase):
             expectation_hamiltonian(theta_next, couplings), theta_next, lambda_log=0.01
         )
         self.assertLess(c1, c0)
+
+    def test_cascade_optical_budget_4_layers(self) -> None:
+        b1 = compute_cascade_optical_budget(n_layers=1, include_cryo_fiber_loss=False)
+        self.assertAlmostEqual(b1.total_loss_db, -3.55, places=2)
+        self.assertAlmostEqual(b1.linear_transmission, 0.44157, places=3)
+
+        b4 = compute_cascade_optical_budget(n_layers=4, include_cryo_fiber_loss=False)
+        self.assertAlmostEqual(b4.total_loss_db, -6.25, places=2)
+        self.assertTrue(b4.requires_compensation)
+        self.assertGreater(b4.effective_snr_db, 130.0)
+
+        with self.assertRaises(ValueError):
+            compute_cascade_optical_budget(n_layers=0)
+
+    def test_cryo_thermal_barrier_above_half_kelvin(self) -> None:
+        nominal = evaluate_cryo_thermal_barrier(0.30)
+        self.assertEqual(nominal.alert_level, "NOMINAL")
+        self.assertAlmostEqual(nominal.snspd_efficiency, 0.987, places=3)
+
+        critical = evaluate_cryo_thermal_barrier(0.85)
+        self.assertEqual(critical.alert_level, "CRITICO_BARRERA_TERMICA")
+        self.assertLess(critical.snspd_efficiency, nominal.snspd_efficiency)
+        self.assertLess(critical.effective_squeezing_db, nominal.effective_squeezing_db)
+        self.assertGreater(critical.dark_counts_cps, nominal.dark_counts_cps)
+
+        with self.assertRaises(ValueError):
+            evaluate_cryo_thermal_barrier(0.0)
+
+    def test_ebl_monte_carlo_yield(self) -> None:
+        res = run_ebl_monte_carlo(n_trials=500, n_layers=4, tolerance_nm=13.0, seed=42)
+        self.assertEqual(res.n_trials, 500)
+        self.assertGreater(res.mean_accuracy_pct, 96.5)
+        self.assertGreater(res.yield_pass_rate_pct, 80.0)
+
+        with self.assertRaises(ValueError):
+            run_ebl_monte_carlo(n_trials=0)
 
 
 if __name__ == "__main__":

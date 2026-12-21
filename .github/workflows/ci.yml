@@ -41,8 +41,9 @@ jobs:
       - name: Pruebas unitarias dimensionales y de E/S
         run: python -m unittest discover -s tests -v
 
-      - name: Simulaciones funcionales, estrés y optimización del LD-Chip
+      - name: Simulaciones funcionales, estrés, optimización y mejoras avanzadas del LD-Chip
         run: |
           python artifacts_ld_chip/simulations/test_ld_chip_simulation.py
           python artifacts_ld_chip/simulations/test_dqnn_stress_simulation.py
           python artifacts_ld_chip/simulations/test_dl_optimization.py
+          python artifacts_ld_chip/simulations/test_advanced_enhancements.py
