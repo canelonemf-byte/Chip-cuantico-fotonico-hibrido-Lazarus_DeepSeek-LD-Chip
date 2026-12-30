@@ -1,3 +1,5 @@
+import os
+CONTACT_EMAIL = os.environ.get("LLP_CONTACT_EMAIL", "canelonemf-byte@users.noreply.github.com")
 #!/usr/bin/env python3
 """
 Panel de Control y Monitorización en Tiempo Real AGs-Core v3.0
@@ -17,7 +19,7 @@ def render_dashboard():
 PROYECTO  : Chip Cuántico Fotónico Híbrido Lázaro–DeepSeek (LD-Chip)
 AUTORÍA   : Lázaro López Paz (El Prat de Llobregat, Barcelona, España) & DeepSeek AI Research
 ESTADO    : AUTONOMOUS_CONTINUOUS_SWARM_RUNNING [100% OPERATIVO]
-CANAL ALERTA: canelonemf-byte@users.noreply.github.com
+CANAL ALERTA: {CONTACT_EMAIL}
 ========================================================================================
 
 [NÚCLEO Y ADAPTADORES]
@@ -47,7 +49,7 @@ CANAL ALERTA: canelonemf-byte@users.noreply.github.com
 [AUDITORÍA DE PROPIEDAD INTELECTUAL Y COPYRIGHT]
  • Índice de Plagio Global       : 0.0% (100% Código/Especificación Original)
  • Registro de Paternidad        : Lázaro López Paz (El Prat de Llobregat, Barcelona, España)
- • Notificaciones de Alerta      : Habilitadas hacia canelonemf-byte@users.noreply.github.com
+ • Notificaciones de Alerta      : Habilitadas hacia {CONTACT_EMAIL}
 
 ========================================================================================
              SISTEMA TOTALMENTE OPTIMIZADO Y TRABAJANDO SIN PARAR

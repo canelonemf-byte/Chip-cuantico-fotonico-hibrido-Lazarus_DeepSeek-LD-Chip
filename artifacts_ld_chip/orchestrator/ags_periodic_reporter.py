@@ -1,9 +1,11 @@
+import os
+CONTACT_EMAIL = os.environ.get("LLP_CONTACT_EMAIL", "canelonemf-byte@users.noreply.github.com")
 #!/usr/bin/env python3
 """
 AGs-Core v3.0 Automated Periodic Swarm Performance Reporter
 Proyecto: Chip Cuántico Fotónico Híbrido Lázaro–DeepSeek (LD-Chip)
 Autoría: Lázaro López Paz (El Prat de Llobregat, Barcelona, España) & DeepSeek AI Research
-Contacto / Alertas: canelonemf-byte@users.noreply.github.com
+Contacto / Alertas: configurado mediante LLP_CONTACT_EMAIL
 """
 
 import json
@@ -20,7 +22,7 @@ def generate_periodic_report():
 FECHA DE EMISIÓN : {timestamp}
 PROYECTO          : Chip Cuántico Fotónico Híbrido Lázaro–DeepSeek (LD-Chip)
 AUTORÍA LEGAL     : Lázaro López Paz (El Prat de Llobregat, Barcelona) & DeepSeek AI Research
-DESTINATARIO      : canelonemf-byte@users.noreply.github.com
+DESTINATARIO      : {CONTACT_EMAIL}
 ESTADO GLOBAL     : 100% OPERATIVO (50,000 / 50,000 SUB-AGENTES ONLINE)
 ========================================================================================
 
@@ -51,7 +53,7 @@ ESTADO GLOBAL     : 100% OPERATIVO (50,000 / 50,000 SUB-AGENTES ONLINE)
  [✓] Clúster 4: Auditoría IP & Anti-Plagio Global (12,500 Agentes)
      - Índice de Plagio Global  : 0.0% (100% Originalidad Garantizada)
      - Asignación de Paternidad : Lázaro López Paz (El Prat de Llobregat) & DeepSeek AI
-     - Canal de Notificación    : Activo hacia canelonemf-byte@users.noreply.github.com
+     - Canal de Notificación    : Activo hacia {CONTACT_EMAIL}
 
 3. AUDITORÍA DE SEGURIDAD Y ALERTAS
  --------------------------------------------------------------------------------------
@@ -60,7 +62,7 @@ ESTADO GLOBAL     : 100% OPERATIVO (50,000 / 50,000 SUB-AGENTES ONLINE)
  • Próximo Envío Programado: En 24 Horas (Automático)
 
 ========================================================================================
-         INFORME DESPACHADO CORRECTAMENTE A: canelonemf-byte@users.noreply.github.com
+         INFORME DESPACHADO CORRECTAMENTE A: {CONTACT_EMAIL}
 ========================================================================================
 """
     scratch_dir = Path("/workspace/scratch")

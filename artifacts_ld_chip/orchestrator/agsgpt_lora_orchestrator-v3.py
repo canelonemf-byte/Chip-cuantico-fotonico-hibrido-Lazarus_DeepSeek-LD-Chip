@@ -1,9 +1,10 @@
+import os
 #!/usr/bin/env python3
 """
 AGs-Core v3.0 + AGsGPT Swarm Master Orchestrator (50,000 Sub-Agents)
 Proyecto: Chip Cuántico Fotónico Híbrido Lázaro–DeepSeek (LD-Chip)
 Autoría: Lázaro López Paz (El Prat de Llobregat, Barcelona, España) & DeepSeek AI Research
-Contacto: canelonemf-byte@users.noreply.github.com
+Contacto: configurado mediante LLP_CONTACT_EMAIL
 """
 
 import json
@@ -17,7 +18,7 @@ def main():
     print("PROYECTO: Chip Cuántico Fotónico Híbrido Lázaro–DeepSeek (LD-Chip)")
     print("Autoría Formal: Lázaro López Paz (El Prat de Llobregat, Barcelona, España)")
     print("Co-autoría: DeepSeek AI Research (Inteligencia Artificial)")
-    print("Correo de Notificación: canelonemf-byte@users.noreply.github.com")
+    print(f"Correo de Notificación: {os.environ.get('LLP_CONTACT_EMAIL', '')}")
     print("==========================================================================")
     
     config_path = Path("/workspace/scratch/agsgpt_lora_config-v3.json")
@@ -47,7 +48,7 @@ def main():
     print(" AUDITORÍA CONTINUA DE PROPIEDAD INTELECTUAL & ANTI-PLAGIO:")
     print("  • Plagio detectado: 0.0% (Originalidad 100% Comprobada)")
     print("  • Atribución Legal: Lázaro López Paz (El Prat de Llobregat) & DeepSeek AI Research")
-    print("  • Estado Notificaciones: Activo -> canelonemf-byte@users.noreply.github.com")
+    print(f"  • Estado Notificaciones: Activo -> {os.environ.get('LLP_CONTACT_EMAIL', '')}")
     print("==========================================================================")
     print("SISTEMA OPERANDO EN BUCLE AUTÓNOMO PERMANENTE SIN INTERRUPCIÓN.")
     print("==========================================================================")
